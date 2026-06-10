@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InterEQ — Administration Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ============================================================= -->
+<!-- VIEW: LOGIN  (login walls bypassed for demo)                  -->
+<!-- ============================================================= -->
+<section id="view-login" class="view">
+  <div class="logo-row"><img src="../../assets/brand_logo.png" alt="InterEQ" /></div>
+  <div class="login-wrap">
+    <div class="login-title">Managing: <b>Administration Portal Login</b></div>
+    <p style="font-size:13px;">Please enter your email address and password to log in.</p>
+    <form class="login-form" id="login-form">
+      <div class="lf-row">
+        <label for="login-email">Email Address</label>
+        <input type="text" id="login-email" value="operator@intereq.com" />
+      </div>
+      <div class="lf-row">
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" value="demo-bypassed" />
+      </div>
+      <div class="lf-submit">
+        <button type="submit" class="btn-submit" id="login-btn">Login</button>
+      </div>
+    </form>
+  </div>
+  <div class="footer">&copy; InterEQ, Inc. 2025. All Rights Reserved.</div>
+</section>
+
+<!-- ============================================================= -->
+<!-- VIEW: CAMPAIGNS  (Provision &gt; Show Campaigns &gt; Find Campaign) -->
+<!-- ============================================================= -->
+<section id="view-campaigns" class="view hidden">
+  <div class="session-bar">
+    Logged in as: <b>operator@intereq.com</b>:
+    <a href="#">[UPDATE P/W]</a> &nbsp; <a href="#" id="logout-link-1">[LOGOUT]</a>
+  </div>
+  <div class="logo-row"><img src="../../assets/brand_logo.png" alt="InterEQ" /></div>
+
+  <div class="primary-tabs">
+    <a href="#campaigns" class="active">Provision</a>
+    <a href="#">Billing</a>
+    <a href="#">Reports</a>
+    <a href="#">Misc.</a>
+    <a href="#">Bugs</a>
+  </div>
+
+  <div class="managing-row">
+    <div class="managing">Managing: <b>Show Campaigns</b></div>
+    <a href="#" class="quick-lookup">Campaign Quick Lookup</a>
+  </div>
+
+  <div class="displayed-row">
+    <span class="label">Displayed:</span>
+    <a href="#">Display Running</a><span class="sep">|</span>
+    <a href="#">Display Failed</a><span class="sep">|</span>
+    <a href="#">Display New (Full Provision)</a><span class="sep">|</span>
+    <a href="#">Display New (Tracking Only)</a><span class="sep">|</span>
+    <a href="#">Display New (Other)</a><span class="sep">|</span>
+    <a href="#">Display Stop Req.</a><span class="sep">|</span>
+    <span class="find-active">Find Campaign</span>
+  </div>
+
+  <form class="find-row" id="find-form">
+    <span>Find campaign(s) where:</span>
+    <select id="campaign-search-key">
+      <option>Campaign Id is:</option>
+      <option>CID is:</option>
+      <option>Advertiser Name contains:</option>
+    </select>
+    <input type="text" id="campaign-search-input" placeholder="" />
+    <span>using run type</span>
+    <select id="campaign-run-type">
+      <option value="running">running</option>
+      <option value="all">all</option>
+      <option value="stopped">stopped</option>
+    </select>
+    <button type="submit" class="btn-submit" id="campaign-search-submit">Submit</button>
+  </form>
+
+  <div class="results-wrap hidden" id="campaign-results">
+    <table class="results-table">
+      <thead>
+        <tr>
+          <th>Country</th><th>Advertiser Name</th><th>ID</th><th>Campaign Name</th>
+          <th>Overall Status</th><th>Action Requested</th><th>Start Date</th><th>End Date</th>
+          <th>All Pubs Running?</th><th>WPC Issues?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>USA</td>
+          <td>Accord Camber Littleton Lumber Co Garmin</td>
+          <td>4767559</td>
+          <td class="campaign-name">
+            <a href="#overview" id="campaign-result-link">GCI | Accord Camber (Littleton) | Detailed Clicks | Ultimate Traditional | Garmin</a>
+          </td>
+          <td>New</td>
+          <td>Full Provision</td>
+          <td>February 5,2025</td>
+          <td>March 7,2025</td>
+          <td>N/A</td>
+          <td>N/A</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer">&copy; InterEQ, Inc. 2025. All Rights Reserved.</div>
+</section>
+
+<!-- ============================================================= -->
+<!-- WORKSPACE shell (shared chrome for overview/adsets/ads/publisher) -->
+<!-- ============================================================= -->
+<section id="view-workspace" class="view hidden">
+  <div class="report-links">
+    <a href="#">Campaign Summary Report</a><a href="#">Position Report</a>
+  </div>
+  <div class="session-bar">
+    Logged in as: <b>operator@intereq.com</b>:
+    <a href="#">[UPDATE P/W]</a> &nbsp; <a href="#" id="logout-link-2">[LOGOUT]</a>
+  </div>
+  <div class="logo-row"><img src="../../assets/brand_logo.png" alt="InterEQ" /></div>
+
+  <div class="workspace-tabs">
+    <a href="#">Provision</a>
+    <a href="#overview" id="tab-overview">Overview</a>
+    <a href="#">Resources</a>
+    <a href="#adsets" id="tab-adsets">Ad Sets</a>
+    <a href="#ads" id="tab-ads">Ads</a>
+    <a href="#">Keywords</a>
+    <a href="#">Ad Groups</a>
+    <a href="#">Categories</a>
+    <a href="#">Page</a>
+    <a href="#">Landing Page</a>
+    <a href="#">Phone</a>
+    <a href="#">Email</a>
+    <a href="#">Bids</a>
+    <a href="#publisher" id="tab-publisher">Publisher Setup</a>
+  </div>
+
+  <div class="breadcrumb">
+    <a href="#">InterEQ - Garmin</a><span class="sep">&gt;</span>
+    <a href="#">Accord Camber Littleton Lumber Co Garmin</a><span class="sep">&gt;</span>
+    <a href="#">GCI | Accord Camber (Littleton) | Detailed Clicks | Ultimate Traditional | Garmin</a>
+  </div>
+
+  <div class="managing-row">
+    <div class="managing" id="ws-managing">Managing: <b>Ad Sets</b></div>
+    <a href="#" class="quick-lookup">Campaign Quick Lookup</a>
+  </div>
+
+  <!-- ---- OVERVIEW pane ---- -->
+  <div id="pane-overview" class="ws-pane hidden">
+    <div class="pub-section">
+      <div class="pub-grid">
+        <div class="pg-head">Campaign Overview</div>
+        <div class="pub-row"><span class="k">Campaign Name:</span> <span class="v">GCI | Accord Camber (Littleton) | Detailed Clicks | Ultimate Traditional | Garmin</span></div>
+        <div class="pub-row"><span class="k">CID:</span> <span class="v">4767559</span></div>
+        <div class="pub-row"><span class="k">Campaign Type:</span> <span class="v">Mixed Media</span></div>
+        <div class="pub-row"><span class="k">Web Publisher Campaign:</span> <span class="v">Facebook Website Clicks with Detailed Targeting*</span></div>
+        <div class="pub-row"><span class="k">Delivery Type:</span> <span class="v">Normal</span></div>
+        <div class="pub-row"><span class="k">Action Requested:</span> <span class="v">Full Provision</span></div>
+        <div class="pub-row"><span class="k">Earliest Start Date:</span> <span class="v">February 5, 2025</span></div>
+        <div class="pub-row"><span class="k">Expected End Date:</span> <span class="v">March 7, 2025</span></div>
+        <div class="pub-row"><span class="k">Average Sale Value:</span> <span class="v">$1000.00</span></div>
+        <div class="pub-row"><span class="k">Status:</span> <span class="v status-new">New</span></div>
+      </div>
+      <p style="font-size:13px;margin-top:14px;">
+        Use the <a href="#adsets">Ad Sets</a> tab to create the ad set, then the
+        <a href="#ads">Ads</a> tab to build the video and carousel creatives.
+      </p>
+    </div>
+  </div>
+
+  <!-- ---- AD SETS pane ---- -->
+  <div id="pane-adsets" class="ws-pane hidden">
+    <div class="modern">
+      <div class="filters">
+        <div class="filter"><div class="flabel">Web Publisher Campaign</div><div class="fvalue">All</div></div>
+        <div class="filter"><div class="flabel">Status</div><div class="fvalue">All</div></div>
+      </div>
+      <div class="toolbar">
+        <button class="btn-outline" type="button">&#11014; Push Categories</button>
+      </div>
+
+      <div class="subtabs">
+        <a class="subtab active" id="adset-subtab-adset">Ad Set</a>
+        <a class="subtab" id="adset-subtab-audiences">Custom Audiences</a>
+        <a class="subtab" id="adset-subtab-permissions">Page Permissions</a>
+      </div>
+
+      <!-- Ad Set subtab -->
+      <div id="adset-pane-adset">
+        <a class="add-link" id="add-adset-btn"><span class="plus">＋</span> Add AdSet</a>
+
+        <!-- Create New AdSet panel (hidden until Add AdSet) -->
+        <div class="create-panel hidden" id="adset-create-panel">
+          <div class="panel-head light">Create New AdSet</div>
+          <div class="panel-body">
+            <div class="field select" data-counter="adset-name" data-max="50">
+              <label class="field-label" for="adset-name">Name*</label>
+              <input type="text" id="adset-name" maxlength="50" autocomplete="off" />
+              <span class="char-counter" id="adset-name-counter">0 / 50</span>
+            </div>
+            <div class="field select">
+              <label class="field-label" for="adset-wpc">Web Publisher Campaign*</label>
+              <select id="adset-wpc">
+                <option value="">Select…</option>
+                <option>Facebook Website Clicks with Detailed Targeting*</option>
+                <option>Facebook Website Clicks*</option>
+                <option>Facebook Lead Ads*</option>
+              </select>
+            </div>
+            <div class="field select">
+              <label class="field-label" for="adset-fb-page">Facebook Page URL*</label>
+              <select id="adset-fb-page">
+                <option value="">Select…</option>
+                <option>https://www.facebook.com/AccordBDC</option>
+              </select>
+            </div>
+            <div class="field select">
+              <label class="field-label" for="gender">Gender*</label>
+              <select id="gender">
+                <option>All</option>
+                <option>Men</option>
+                <option>Women</option>
+              </select>
+            </div>
+            <div style="display:flex; gap:20px;">
+              <div class="field select" style="flex:1;">
+                <label class="field-label" for="age-min">Minimum Age*</label>
+                <select id="age-min">
+                  <option>18</option><option>21</option><option>25</option>
+                  <option>30</option><option>35</option><option>40</option>
+                  <option>45</option><option>50</option><option>55</option>
+                  <option>60</option><option>65</option>
+                </select>
+              </div>
+              <div class="field select" style="flex:1;">
+                <label class="field-label" for="age-max">Maximum Age*</label>
+                <select id="age-max">
+                  <option>24</option><option>34</option><option>44</option>
+                  <option>54</option><option>64</option><option>65+</option>
+                </select>
+              </div>
+            </div>
+            <div class="field select">
+              <label class="field-label" for="placement">Placement*</label>
+              <select id="placement">
+                <option>Automatic</option>
+                <option>Manual</option>
+              </select>
+            </div>
+          </div>
+          <div class="panel-actions">
+            <div class="group">
+              <button class="btn-pill dark" type="button" id="adset-cancel-btn">&#10005; Cancel</button>
+            </div>
+            <div class="group">
+              <button class="btn-pill" type="button" id="adset-publish-btn" disabled>&#10003; Publish</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="adset-list"></div>
+      </div>
+
+      <!-- Custom Audiences subtab -->
+      <div id="adset-pane-audiences" class="hidden">
+        <div class="empty-note">No custom audiences for this campaign.</div>
+      </div>
+
+      <!-- Page Permissions subtab -->
+      <div id="adset-pane-permissions" class="hidden">
+        <a class="add-link"><span class="plus">＋</span> Add Page</a>
+        <div class="perm-block">
+          <div class="perm-row"><b>FB Url:</b> https://www.facebook.com/AccordBDC <span class="perm-admin-badge">ADMIN</span></div>
+          <div class="perm-row"><b>FB Page ID:</b> 102535729802437 <span class="copy-icon" title="Copy">&#128203;</span></div>
+          <div class="perm-row"><b>Permission Status:</b> PENDING</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---- ADS pane ---- -->
+  <div id="pane-ads" class="ws-pane hidden">
+    <div class="modern">
+      <div class="filters">
+        <div class="filter"><div class="flabel">Ad Set</div><div class="fvalue">All</div></div>
+        <div class="filter"><div class="flabel">Status</div><div class="fvalue">All</div></div>
+      </div>
+      <div class="toolbar">
+        <button class="btn-pill" type="button" id="add-creative-btn">＋ Add Creative</button>
+        <button class="btn-pill grey" type="button">&#9889; AI gen auto create-Beta</button>
+        <button class="btn-pill" type="button">Push Ads</button>
+        <button class="btn-pill" type="button">Bulk Create</button>
+        <button class="btn-pill" type="button">Bulk Approve</button>
+        <button class="btn-pill" type="button">Bulk Copy</button>
+        <button class="btn-pill" type="button">Bulk Pause</button>
+        <button class="btn-pill red" type="button">Bulk Delete</button>
+      </div>
+
+      <div class="empty-note" id="creative-empty-note">Please create at least one creative per publisher campaign</div>
+
+      <!-- Add Creative panel -->
+      <div class="create-panel hidden" id="creative-create-panel">
+        <div class="panel-head">Add Creative</div>
+        <div class="panel-body">
+          <div class="form-row" style="border-top:none;">
+            <label class="row-label" for="creative-name">Name Your Creative</label>
+            <div class="row-control">
+              <input type="text" id="creative-name" maxlength="50" placeholder="Name Your Creative" autocomplete="off" />
+              <span class="row-counter" id="creative-name-counter">50</span>
+            </div>
+          </div>
+          <div class="field-help" style="margin-left:236px;">For your advertiser's reference. This name is not pushed to the publisher.</div>
+
+          <div class="form-row">
+            <label class="row-label" for="creative-wpc">Choose a Publisher Campaign</label>
+            <div class="row-control">
+              <select id="creative-wpc">
+                <option value="">Select…</option>
+                <option>Facebook Website Clicks with Detailed Targeting*</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="row-label" for="creative-adset">Choose an Ad Set</label>
+            <div class="row-control">
+              <select id="creative-adset"><option value="">Select…</option></select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="row-label" for="creative-format">Choose a Format</label>
+            <div class="row-control">
+              <select id="creative-format">
+                <option value="">Select…</option>
+                <option value="Image">Image</option>
+                <option value="Video">Video</option>
+                <option value="Carousel">Carousel</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Format-specific sections -->
+          <div id="format-image" class="format-section hidden">
+            <div class="media-row">
+              <div class="media-main">
+                <div class="media-title">Choose Image</div>
+                <div class="media-desc">Choose and upload a single image for your creative</div>
+                <div class="upload-control">
+                  <label class="fake-file" for="creative-image-file">Choose File</label>
+                  <input type="file" id="creative-image-file" accept="image/*" class="hidden" />
+                  <span class="file-name" id="creative-image-name">No file chosen</span>
+                </div>
+                <div class="upload-preview" id="creative-image-preview"></div>
+              </div>
+              <div class="media-specs">
+                <h4>Supported Media Specs</h4>
+                <div>jpg, png, gif</div>
+                <h4>Recommended Dimensions</h4>
+                <div>1:1 (1080 × 1080)</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="format-video" class="format-section hidden">
+            <div class="media-row">
+              <div class="media-main">
+                <div class="media-title">Choose Video</div>
+                <div class="media-desc">Choose and upload a single video for your creative</div>
+                <div class="upload-control">
+                  <label class="fake-file" for="creative-video-file">Choose File</label>
+                  <input type="file" id="creative-video-file" accept="video/*" class="hidden" />
+                  <span class="file-name" id="creative-video-name">No file chosen</span>
+                </div>
+                <div class="upload-preview" id="creative-video-preview"></div>
+              </div>
+              <div class="media-specs">
+                <h4>Supported Media Specs</h4>
+                <div>Size</div><div>maximum: 50 MB</div>
+                <h4>Landscape Dimensions</h4>
+                <div>minimum width: 600 px</div>
+                <div>maximum ratio: 1.91:1</div>
+                <h4>Portrait Dimensions</h4>
+                <div>minimum width: 600 px</div>
+                <div>minimum ratio: 4:5</div>
+              </div>
+            </div>
+
+            <div class="section-head">Page &amp; Links</div>
+            <div class="section-sub">Enter the text for your ad</div>
+
+            <div class="text-field">
+              <div class="tf-head"><label for="video-headline">Headline</label><button type="button" class="btn-generate">Generate</button></div>
+              <div class="tf-control">
+                <input type="text" id="video-headline" maxlength="125" placeholder="Headline" />
+                <span class="tf-counter" id="video-headline-counter">125</span>
+              </div>
+              <span class="emoji">&#9786;</span>
+            </div>
+
+            <div class="text-field">
+              <div class="tf-head"><label for="video-text">Text</label><button type="button" class="btn-generate">Generate</button></div>
+              <div class="tf-control">
+                <textarea id="video-text" rows="2" maxlength="818" placeholder="Text"></textarea>
+                <span class="tf-counter" id="video-text-counter">818</span>
+              </div>
+              <span class="emoji">&#9786;</span>
+            </div>
+
+            <div class="text-field">
+              <div class="tf-head"><label for="video-link-description">News Feed Link Description</label></div>
+              <div class="tf-control">
+                <input type="text" id="video-link-description" maxlength="350" placeholder="News Feed Link Description" />
+                <span class="tf-counter" id="video-link-description-counter">350</span>
+              </div>
+              <span class="emoji">&#9786;</span>
+            </div>
+
+            <div class="form-row">
+              <label class="row-label" for="video-cta">Call To Action</label>
+              <div class="row-control"><select id="video-cta" class="cta-select"></select></div>
+            </div>
+            <div class="form-row">
+              <label class="row-label" for="creative-destination-url">Destination URL</label>
+              <div class="row-control">
+                <input type="url" id="creative-destination-url" maxlength="500" placeholder="https://www.myurl.com" />
+                <span class="row-counter">500</span>
+              </div>
+            </div>
+            <div class="form-row">
+              <label class="row-label">Proxy Destination URL</label>
+              <div class="row-control" style="color:#5f6368;font-size:13px;">Save creative to view proxy destination url.</div>
+            </div>
+          </div>
+
+          <div id="format-carousel" class="format-section hidden">
+            <div class="section-head">Page &amp; Links</div>
+            <div class="section-sub">Enter the text for your ad</div>
+            <div class="text-field">
+              <div class="tf-head"><label for="carousel-text">Text</label><button type="button" class="btn-generate">Generate</button></div>
+              <div class="tf-control">
+                <textarea id="carousel-text" rows="2" maxlength="950" placeholder="Text"></textarea>
+                <span class="tf-counter" id="carousel-text-counter">950</span>
+              </div>
+              <span class="emoji">&#9786;</span>
+            </div>
+            <div class="form-row">
+              <label class="row-label" for="carousel-cta">Call To Action</label>
+              <div class="row-control"><select id="carousel-cta" class="cta-select"></select></div>
+            </div>
+
+            <div class="carousel-block">
+              <div class="carousel-head">
+                <span class="ch-title">Carousel</span>
+                <span style="font-weight:bold;color:#3c4043;">Create an ad with 3 to 10 images or videos</span>
+                <button type="button" class="btn-pill" id="carousel-bulk-upload">Bulk Upload</button>
+              </div>
+              <div class="slide-tiles" id="carousel-tiles"></div>
+              <div class="opt-row"><label><input type="checkbox" id="carousel-optimization" /> Enable Optimization</label></div>
+              <div id="carousel-slide-editor"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-actions" id="creative-actions">
+          <div class="group">
+            <button class="btn-pill dark" type="button">&#8962; Home</button>
+            <button class="btn-pill teal" type="button" id="creative-preview-btn">&#128065; Preview</button>
+          </div>
+          <div class="group">
+            <button class="btn-pill red" type="button" id="creative-delete-btn">&#128465; Delete</button>
+            <button class="btn-pill" type="button">&#10227; Revert Changes</button>
+            <button class="btn-pill green" type="button" id="creative-approve-btn">&#9745; Approve</button>
+            <button class="btn-pill" type="button" id="creative-save-btn">&#128190; Save</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="creative-list"></div>
+    </div>
+  </div>
+
+  <!-- ---- PUBLISHER SETUP pane ---- -->
+  <div id="pane-publisher" class="ws-pane hidden">
+    <div class="pub-section">
+      <div class="pub-grid">
+        <div class="pg-head">Publisher Info</div>
+        <div class="pub-row"><span class="fb-tag">facebook</span></div>
+        <div class="pub-row"></div>
+        <div class="pub-row"><span class="k">Publisher Campaign:</span> <span class="v">Facebook Website Clicks with Detailed Targeting*</span></div>
+        <div class="pub-row"><span class="k">Status:</span> <span class="v" id="publisher-status"><span class="status-new">NEW</span></span></div>
+        <div class="pub-row"><span class="k">Type:</span> <span class="v">Facebook</span></div>
+        <div class="pub-row"><span class="k">Publisher Campaign Name:</span> <span class="v">C4796291_accordcamberlittlet_Facebook</span></div>
+      </div>
+
+      <div style="margin:16px 0;">
+        <button class="btn-submit" type="button" id="publish-btn">UPDATE STATUS</button>
+      </div>
+
+      <div class="pub-grid hidden" id="publisher-result">
+        <div class="pg-head">Publisher Setup</div>
+        <div class="pub-row"><span class="k">Requested Start:</span> <span class="v">2025-02-05</span></div>
+        <div class="pub-row"><span class="k">Provisioning:</span> <span class="v">Automated Provisioning</span></div>
+        <div class="pub-row"><span class="k">Setup URL:</span> <a id="setup-url" href="#" target="_blank">https://accordcamberlittlet.rtrk.com/?scid=4796291</a></div>
+        <div class="pub-row"><span class="k">Destination URL:</span> <a class="v" id="destination-url" href="#" target="_blank"></a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">&copy; InterEQ, Inc. 2025. All Rights Reserved.</div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>

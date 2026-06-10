@@ -1,0 +1,77 @@
+{
+  "_note": "The data spine. Playwright extracts each value from one site and types it into the next. All names anonymized per data/workflow-notes.md. Empty strings are generated DURING the run.",
+
+  "client": {
+    "name": "Accord Camber",
+    "productBrand": "Garmin® Ultimate",
+    "cid": "4767559"
+  },
+
+  "salesforce": {
+    "blueCaseId": "04168638",
+    "closeCaseId": "04172233",
+    "taskInstructions": "Create the ad set/ad in admin, make the mock in fb and the pre-live related case. Change the case status to 'Pending Response from User', then close blue case 04172233 with the comment 'Mocks created, closing case'.",
+    "relatedCaseType": "Internal Communication",
+    "routingCategory": "CSM Request",
+    "relatedCaseSubject": "On Hold - Facebook Mockup Approval",
+    "finalStatus": "Pending Response from User",
+    "closeComment": "Mocks created, closing case",
+    "relatedCaseId": ""
+  },
+
+  "ordersCef": {
+    "cid": "4767559",
+    "ageMin": 30,
+    "ageMax": "65+",
+    "gender": "Both"
+  },
+
+  "campaign": {
+    "campaignName": "Accord Camber – Littleton Ultimate Traditional WC",
+    "offerName": "WC with DTR",
+    "adSetName": "WC with DTR",
+    "ageMin": 30,
+    "ageMax": "65+",
+    "gender": "Both",
+    "facebookPage": "InterEQ Social",
+    "placement": "Automatic",
+    "detailedTargeting": "-",
+    "destinationUrl": "https://www.accordcamber.com"
+  },
+
+  "videoAd": {
+    "adminName": "Video - 1.28.25",
+    "fbName": "Accord Camber – Littleton Ultimate Traditional WC Video",
+    "primaryText": "See why our customers choose Garmin® Ultimate products for projects like this traditional home. Visit our showroom to get started.",
+    "headline": "Garmin Design Flexibility",
+    "linkDescription": "Garmin® Ultimate",
+    "callToAction": "Learn More",
+    "videoUrl": "assets/41095003_1080x1350.mp4"
+  },
+
+  "carouselAd": {
+    "adminName": "Carousel - 1.28.25",
+    "fbName": "Accord Camber – Littleton Ultimate Traditional WC Carousel",
+    "primaryText": "Visit us today and see how Garmin® Ultimate windows and doors can be customized to match almost any architectural style. Stop by our showroom today.",
+    "linkDescription": "Garmin® Ultimate",
+    "callToAction": "Learn More",
+    "logoLast": true,
+    "slides": [
+      { "order": "A", "image": "assets/carousel-1-living-room.png",   "headline": "Modern Design Flexibility" },
+      { "order": "B", "image": "assets/carousel-2-sliding-doors.png", "headline": "Full Customization" },
+      { "order": "C", "image": "assets/carousel-3-home-office.png",   "headline": "Top Performance" },
+      { "order": "D", "image": "assets/carousel-4-home-gym.png",      "headline": "Handcrafted Beauty" },
+      { "order": "E", "image": "assets/carousel-5-logo.png",          "headline": "Contact Us Today", "isLogo": true }
+    ]
+  },
+
+  "facebookMockups": {
+    "queuePath": "sarah > garmin 3 > Accord Camber – Littleton Ultimate Traditional WC",
+    "mockupLinkVideo": "",
+    "mockupLinkCarousel": ""
+  },
+
+  "wellspring": {
+    "template": "Website Clicks – Detailed Targeting"
+  }
+}

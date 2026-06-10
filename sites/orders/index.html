@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>InterEQ Orders — Order Summary</title>
+<!--
+  InterEQ Orders / CEF (Campaign Entry Form) mock — orders.intereq.com.
+  Role in the demo: Playwright searches the CID, the Order Summary is revealed, and the operator
+  reads MINIMUM AGE / MAXIMUM AGE / GENDER out of the "Solution Strategy" section.
+  Dumb site: just a search + a static order. The data spine lives in data/campaign.json; values here
+  mirror ordersCef.* (cid 4767559, age 30–65+, gender Both). Names anonymized per workflow-notes.md.
+  Single self-contained file (inline CSS + JS) per the per-site build prompt.
+  NOTE: assets/brand_logo.png is dark-on-light, unreadable on this black bar, so the wordmark is CSS.
+-->
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: #f4f2ee;
+    color: #2b2b2b;
+    font-family: "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
+    font-size: 14px;
+  }
+  a { color: #1a73e8; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .hidden { display: none !important; }
+
+  /* ---------- Top nav (black brand bar) ---------- */
+  .topnav {
+    background: #000;
+    color: #fff;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    padding: 0 22px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; margin-right: 38px; }
+  .brand .burst { width: 26px; height: 26px; flex: none; }
+  .brand .word { font-size: 22px; font-weight: 700; letter-spacing: .2px; }
+  .brand .word .eq { color: #ffffff; }
+  .nav-links { display: flex; align-items: center; gap: 26px; flex: 1; }
+  .nav-links a, .nav-links span.navi {
+    color: #fff; font-size: 14px; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .nav-links .caret { font-size: 10px; opacity: .85; }
+  .nav-right { display: flex; align-items: center; gap: 20px; color: #fff; }
+  .nav-right .country { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; }
+  .nav-right .flag {
+    width: 18px; height: 13px; border-radius: 2px;
+    background: linear-gradient(#b22234 0 33%, #fff 33% 66%, #3c3b6e 66% 100%);
+    display: inline-block;
+  }
+  .nav-right .icon { font-size: 17px; opacity: .95; }
+  .nav-right .cart { position: relative; }
+  .nav-right .cart .badge {
+    position: absolute; top: -7px; right: -9px;
+    background: #1a73e8; color: #fff; font-size: 10px; font-weight: 700;
+    border-radius: 9px; padding: 0 5px; line-height: 15px;
+  }
+
+  /* ---------- Page shell ---------- */
+  .page { max-width: 1080px; margin: 0 auto; padding: 26px 30px 80px; }
+  .crumb { color: #444; font-weight: 600; margin-bottom: 6px; display: inline-flex; gap: 6px; align-items: center; }
+  .crumb .chev { font-size: 12px; }
+  h1.page-title { font-size: 30px; font-weight: 800; margin: 6px 0 22px; color: #1f1f1f; }
+
+  /* ---------- CID search ---------- */
+  .search-card {
+    background: #fff; border: 1px solid #e3ded6; border-radius: 8px;
+    padding: 22px 24px; margin-bottom: 26px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.04);
+  }
+  .search-card .sc-label { font-size: 12px; font-weight: 700; color: #1a73e8; text-transform: uppercase; letter-spacing: .4px; }
+  .search-card .sc-sub { font-size: 13px; color: #666; margin: 4px 0 14px; }
+  .search-row { display: flex; gap: 12px; align-items: stretch; max-width: 560px; }
+  #cid-input {
+    flex: 1; font-size: 15px; padding: 10px 13px;
+    border: 1px solid #c8c2b8; border-radius: 6px; background: #fff; color: #222;
+  }
+  #cid-input:focus { outline: none; border-color: #1a73e8; box-shadow: 0 0 0 2px rgba(26,115,232,.18); }
+  #cid-search-btn {
+    background: #1a73e8; color: #fff; border: none; border-radius: 6px;
+    font-size: 14px; font-weight: 700; padding: 0 26px; cursor: pointer;
+  }
+  #cid-search-btn:hover { background: #155cc0; }
+
+  /* ---------- Order Summary ---------- */
+  .summary-head { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 8px; }
+  .summary-head h2 { font-size: 26px; font-weight: 800; margin: 0; }
+  .expand-all { font-size: 13px; font-weight: 600; }
+
+  .acc {
+    border-top: 1px solid #d9d3c9;
+  }
+  .acc:last-of-type { border-bottom: 1px solid #d9d3c9; }
+  .acc-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 4px; cursor: pointer; user-select: none;
+  }
+  .acc-head .acc-title { font-size: 16px; font-weight: 700; color: #1f1f1f; }
+  .acc-head .acc-chev { color: #1a73e8; font-size: 15px; transition: transform .15s; }
+  .acc.open .acc-chev { transform: rotate(180deg); }
+  .acc-body { padding: 4px 4px 24px; }
+  .acc.collapsed .acc-body { display: none; }
+
+  /* status timeline */
+  .timeline { display: flex; justify-content: space-between; position: relative; max-width: 760px; margin: 18px auto 6px; }
+  .timeline::before {
+    content: ""; position: absolute; top: 7px; left: 8%; right: 8%; height: 2px; background: #c9c3b8;
+  }
+  .tl-step { position: relative; text-align: center; flex: 1; }
+  .tl-step .dot { width: 14px; height: 14px; border-radius: 50%; background: #9b958a; margin: 0 auto 12px; position: relative; z-index: 1; }
+  .tl-step.done .dot { background: #2e7d32; }
+  .tl-step .lbl { font-size: 13px; color: #333; }
+
+  /* detail grid */
+  .detail-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px 60px; max-width: 860px; margin: 6px 0 4px;
+  }
+  .dfield .dlabel {
+    font-size: 11px; font-weight: 700; color: #1a73e8; text-transform: uppercase; letter-spacing: .5px;
+  }
+  .dfield .dvalue { font-size: 15px; color: #222; margin-top: 3px; }
+  .sub-head { font-size: 14px; font-weight: 700; color: #555; margin: 22px 0 14px; }
+  .pill-yes { color: #1f1f1f; }
+
+  .footer-note {
+    margin-top: 40px; font-size: 12px; color: #8a8378; text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================ TOP NAV ============================ -->
+<div class="topnav">
+  <div class="brand">
+    <!-- InterEQ starburst (white-readable substitute for the dark-on-light PNG) -->
+    <svg class="burst" viewBox="0 0 32 32" aria-hidden="true">
+      <g fill="#2d7ff9">
+        <path d="M16 1l2.4 8.2L16 13l-2.4-3.8z"/>
+        <path d="M16 31l-2.4-8.2L16 19l2.4 3.8z"/>
+        <path d="M1 16l8.2-2.4L13 16l-3.8 2.4z"/>
+        <path d="M31 16l-8.2 2.4L19 16l3.8-2.4z"/>
+      </g>
+      <g fill="#7db9ff">
+        <path d="M5.4 5.4l7 4.6L13 13l-3-.6z" transform="rotate(0 16 16)"/>
+        <path d="M26.6 26.6l-7-4.6L19 19l3 .6z"/>
+        <path d="M26.6 5.4l-4.6 7L19 13l.6-3z"/>
+        <path d="M5.4 26.6l4.6-7L13 19l-.6 3z"/>
+      </g>
+      <circle cx="16" cy="16" r="3" fill="#2d7ff9"/>
+    </svg>
+    <span class="word">Inter<span class="eq">EQ</span></span>
+  </div>
+  <div class="nav-links">
+    <span class="navi">Create New Order</span>
+    <span class="navi">Products <span class="caret">▾</span></span>
+    <a href="#" class="navi">My Orders</a>
+    <span class="navi">Tools <span class="caret">▾</span></span>
+  </div>
+  <div class="nav-right">
+    <span class="country"><span class="flag"></span> United States <span class="caret">▾</span></span>
+    <span class="icon cart">🛒<span class="badge">1</span></span>
+    <span class="icon">👤</span>
+  </div>
+</div>
+
+<!-- ============================ PAGE ============================ -->
+<div class="page">
+  <div class="crumb"><span class="chev">‹</span> My Orders</div>
+  <h1 class="page-title">Order Summary</h1>
+
+  <!-- ----- CID search ----- -->
+  <div class="search-card" id="search-card">
+    <div class="sc-label">Find Order by CID</div>
+    <div class="sc-sub">Enter the advertiser's CID to pull the Campaign Entry Form (CEF) order details.</div>
+    <form class="search-row" id="cid-form">
+      <input type="text" id="cid-input" placeholder="e.g. 4767559" autocomplete="off" />
+      <button type="submit" id="cid-search-btn">Search</button>
+    </form>
+  </div>
+
+  <!-- ----- Order Summary (revealed after search) ----- -->
+  <div id="order-summary" class="hidden">
+
+    <div class="summary-head">
+      <h2>Order #S2031 &middot; New Sale</h2>
+      <a href="#" class="expand-all" id="expand-all">Expand All</a>
+    </div>
+
+    <!-- Sales Agent (collapsed) -->
+    <div class="acc collapsed" data-acc>
+      <div class="acc-head"><span class="acc-title">Sales Agent</span><span class="acc-chev">▾</span></div>
+      <div class="acc-body">
+        <div class="detail-grid">
+          <div class="dfield"><div class="dlabel">Sales Agent</div><div class="dvalue">Sarah Woods</div></div>
+          <div class="dfield"><div class="dlabel">Agency</div><div class="dvalue">InterEQ — Garmin</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Business Section (collapsed) -->
+    <div class="acc collapsed" data-acc>
+      <div class="acc-head"><span class="acc-title">Business Section</span><span class="acc-chev">▾</span></div>
+      <div class="acc-body">
+        <div class="detail-grid">
+          <div class="dfield"><div class="dlabel">Business Name</div><div class="dvalue">Accord Camber Littleton Lumber Co</div></div>
+          <div class="dfield"><div class="dlabel">Vertical</div><div class="dvalue">Building Materials</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Status -->
+    <div class="acc open" data-acc>
+      <div class="acc-head"><span class="acc-title">Order Status</span><span class="acc-chev">▾</span></div>
+      <div class="acc-body">
+        <div class="timeline">
+          <div class="tl-step done"><div class="dot"></div><div class="lbl">Order Submitted</div></div>
+          <div class="tl-step"><div class="dot"></div><div class="lbl">Payment Verified</div></div>
+          <div class="tl-step"><div class="dot"></div><div class="lbl">Completed</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- New Sale / Details -->
+    <div class="acc open" data-acc>
+      <div class="acc-head"><span class="acc-title">Details</span><span class="acc-chev">▾</span></div>
+      <div class="acc-body">
+        <div class="detail-grid">
+          <div class="dfield"><div class="dlabel">CID</div><div class="dvalue" id="order-cid">4767559</div></div>
+          <div class="dfield"><div class="dlabel">Budget</div><div class="dvalue">No budget</div></div>
+          <div class="dfield"><div class="dlabel">Campaign Name</div><div class="dvalue">No campaign name</div></div>
+          <div class="dfield"><div class="dlabel">Initial Cycles</div><div class="dvalue">No initial cycles</div></div>
+          <div class="dfield"><div class="dlabel">Campaign Owner</div><div class="dvalue">No Campaign Owner provided</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Date Requests -->
+    <div class="acc open" data-acc>
+      <div class="acc-head"><span class="acc-title">Date Requests</span><span class="acc-chev">▾</span></div>
+      <div class="acc-body">
+        <div class="detail-grid">
+          <div class="dfield"><div class="dlabel">Admin Start Date</div><div class="dvalue">ASAP</div></div>
+          <div class="dfield"><div class="dlabel">Payment Date</div><div class="dvalue">No payment date provided</div></div>
+          <div class="dfield"><div class="dlabel">Auto Renew</div><div class="dvalue">Auto Renew On - Immediately</div></div>
+          <div class="dfield"><div class="dlabel">Requested Payment Date</div><div class="dvalue">No date provided</div></div>
+          <div class="dfield"><div class="dlabel">Requested Admin Start Date</div><div class="dvalue">2025-02-05</div></div>
+          <div class="dfield"><div class="dlabel">Delayed Requested Payment Date</div><div class="dvalue">No date provided</div></div>
+          <div class="dfield"><div class="dlabel">Delayed Admin Start Date</div><div class="dvalue">No date provided</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tracking -->
+    <div class="acc open" data-acc>
+      <div class="acc-head"><span class="acc-title">Tracking</span><span class="acc-chev">▾</span></div>
+      <div class="acc-body">
+        <div class="detail-grid">
+          <div class="dfield"><div class="dlabel">Email (Leads Notification) Preference</div><div class="dvalue">Off - No Emails</div></div>
+          <div class="dfield"><div class="dlabel">Average Transaction Value</div><div class="dvalue">12000</div></div>
+          <div class="dfield"><div class="dlabel">Tracking Method</div><div class="dvalue">ReachCode</div></div>
+          <div class="dfield"><div class="dlabel">Cost Per Lead (CPL) Goal</div><div class="dvalue">500</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payments -->
+    <div class="acc open" data-acc>
+      <div class="acc-head"><span class="acc-title">Payments</span><span class="acc-chev">▾</span></div>
+      <div class="acc-body">
+        <div class="detail-grid">
+          <div class="dfield"><div class="dlabel">Payment Method</div><div class="dvalue">Auto-Renew Monthly</div></div>
+          <div class="dfield"><div class="dlabel">Process Payment</div><div class="dvalue">Yes</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Solution Strategy (holds the targeting data Playwright reads) -->
+    <div class="acc open" data-acc>
+      <div class="acc-head"><span class="acc-title">Solution Strategy</span><span class="acc-chev">▾</span></div>
+      <div class="acc-body">
+        <div class="detail-grid">
+          <div class="dfield"><div class="dlabel">Facebook Special Ad Categories</div><div class="dvalue">No - None of the Above</div></div>
+          <div class="dfield"><div class="dlabel">Targeting Type</div><div class="dvalue">Zip/Postal Code</div></div>
+          <div class="dfield"><div class="dlabel">Zip Code Targeting Details</div><div class="dvalue">01460, 01720, 01742, 01719, 01886, 01450, 01432, 01451, 01741, 01773</div></div>
+          <div class="dfield"><div class="dlabel">Minimum Age</div><div class="dvalue" id="age-min">30</div></div>
+          <div class="dfield"><div class="dlabel">Maximum Age</div><div class="dvalue" id="age-max">65+</div></div>
+          <div class="dfield"><div class="dlabel">Gender</div><div class="dvalue" id="gender">Both</div></div>
+          <div class="dfield"><div class="dlabel">Automatic Placement on Ads</div><div class="dvalue pill-yes">Yes</div></div>
+          <div class="dfield"><div class="dlabel">Interest Targeting</div><div class="dvalue">No Interest Targeting</div></div>
+          <div class="dfield"><div class="dlabel">Behavioral Targeting</div><div class="dvalue">No Behavioral Targeting</div></div>
+          <div class="dfield">
+            <div class="dlabel">Audience Targeting Details</div>
+            <div class="dvalue">Ultimate Traditional Homeowner Campaign - targeting Homeowners; HHI $200K+; Home Value $500K+; Goal of Campaign - Build Brand Awareness</div>
+          </div>
+          <div class="dfield">
+            <div class="dlabel">Desired Details Demographic Targeting</div>
+            <div class="dvalue">Homeowners; HHI $200K+; Home Value $500K+</div>
+          </div>
+          <div class="dfield"><div class="dlabel">InterEQ Website</div><div class="dvalue"><a href="#">https://www.facebook.com/AccordBDC</a></div></div>
+          <div class="dfield"><div class="dlabel">Primary Number To Be Provisioned</div><div class="dvalue">+1 (978) 486-9877</div></div>
+          <div class="dfield"><div class="dlabel">UTM Implement String</div><div class="dvalue">Yes - Use my UTM strings only</div></div>
+          <div class="dfield">
+            <div class="dlabel">Use This UTM</div>
+            <div class="dvalue" style="word-break:break-all;">https://cloud.web.garmin.com/CLP-explore-Ultimate?id=a1K0W00000BabaoUAB&amp;utm_source=pd-social&amp;utm_medium=clicks&amp;utm_campaign=clp-ultimatetraditional-accord-camber-littleton</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /order-summary -->
+
+  <div class="footer-note">© InterEQ, Inc. 2025. CEF order view — login walls (VPN/2FA) bypassed for demo.</div>
+</div>
+
+<script>
+  // ----- Accordion toggles -----
+  document.querySelectorAll('[data-acc]').forEach(function (acc) {
+    acc.querySelector('.acc-head').addEventListener('click', function () {
+      acc.classList.toggle('collapsed');
+      acc.classList.toggle('open');
+    });
+  });
+
+  // ----- Expand All -----
+  document.getElementById('expand-all').addEventListener('click', function (e) {
+    e.preventDefault();
+    var allOpen = !document.querySelector('.acc.collapsed');
+    document.querySelectorAll('[data-acc]').forEach(function (acc) {
+      acc.classList.toggle('collapsed', allOpen);
+      acc.classList.toggle('open', !allOpen);
+    });
+    this.textContent = allOpen ? 'Expand All' : 'Collapse All';
+  });
+
+  // ----- CID search reveals the Order Summary -----
+  // Bound to BOTH the button click and the form submit (Enter key) so it fires reliably
+  // regardless of how the button is triggered. preventDefault stops any page navigation.
+  function runSearch(e) {
+    if (e) e.preventDefault();
+    var cid = document.getElementById('cid-input').value.trim() || '4767559';
+    document.getElementById('order-cid').textContent = cid;
+    document.getElementById('order-summary').classList.remove('hidden');
+    document.getElementById('order-summary').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  document.getElementById('cid-form').addEventListener('submit', runSearch);
+  document.getElementById('cid-search-btn').addEventListener('click', runSearch);
+</script>
+</body>
+</html>

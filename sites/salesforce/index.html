@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Case | Salesforce — InterEQ</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ============ global header (Lightning) ============ -->
+<header class="topbar">
+  <div class="brand"><img src="../../assets/brand_logo.png" alt="InterEQ" /></div>
+  <div class="search-wrap">
+    <div class="search-box">
+      <span class="mag">&#128269;</span>
+      <input id="global-search" type="text" placeholder="Search..." autocomplete="off" />
+    </div>
+    <div class="search-dropdown hidden" id="search-dropdown">
+      <div class="sd-left" id="search-results"></div>
+      <div class="sd-right">
+        <h4>Do more with Search!</h4>
+        <p><b>Get the right answers by searching...</b><br />
+          &ldquo;[user name] accounts&rdquo;<br />&ldquo;[account name] contacts&rdquo;</p>
+        <p><b>Get insights</b><br />
+          &ldquo;cases closed last month&rdquo;<br />&ldquo;opportunities created last month&rdquo;</p>
+        <a class="lm">Learn More</a>
+      </div>
+    </div>
+  </div>
+  <div class="top-icons">
+    <span>&#9733;&#9662;</span><span>&#10133;</span><span>&#128276;</span><span>?</span>
+    <span class="avatar">IQ</span>
+  </div>
+</header>
+
+<!-- ============ app nav ============ -->
+<nav class="appnav">
+  <span class="waffle"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+  <span class="app-name">Post Sales</span>
+  <ul>
+    <li><a>Home</a></li>
+    <li><a>MyView <span class="caret">&#9662;</span></a></li>
+    <li class="active"><a id="nav-cases">Cases <span class="caret">&#9662;</span></a></li>
+    <li><a>Accounts <span class="caret">&#9662;</span></a></li>
+    <li><a>CEM/CSM Open Cases &amp; Audits</a></li>
+    <li><a>Dashboards <span class="caret">&#9662;</span></a></li>
+    <li><a>Reports <span class="caret">&#9662;</span></a></li>
+    <li><a>DocuSign Account Configurati... <span class="caret">&#9662;</span></a></li>
+  </ul>
+  <span class="nav-pencil">&#9998;</span>
+</nav>
+
+<div id="toast-host"></div>
+
+<main class="page">
+
+  <!-- ============ case record view (shared renderer) ============ -->
+  <section id="view-case" class="view">
+    <div class="card case-header">
+      <span class="case-icon">&#128188;</span>
+      <div class="case-id-block">
+        <div class="obj-label">Case</div>
+        <div class="case-number" id="case-number"></div>
+      </div>
+      <div class="case-actions" id="case-actions"></div>
+    </div>
+
+    <div class="card highlights" id="case-highlights"></div>
+
+    <div class="cols">
+      <div class="col-main">
+        <div class="card quicklinks" id="quicklinks"></div>
+
+        <div class="card" id="creative-status-card"></div>
+
+        <div class="card tabs-card">
+          <nav class="rec-tabs">
+            <a id="tab-details" class="active">Details</a>
+            <a id="tab-related">Related</a>
+            <a id="tab-related-cases">Related Cases</a>
+          </nav>
+          <div class="tab-pane" id="pane-details"></div>
+          <div class="tab-pane hidden" id="pane-related"></div>
+          <div class="tab-pane hidden" id="pane-related-cases"></div>
+        </div>
+      </div>
+
+      <aside class="col-rail">
+        <div class="card">
+          <nav class="rail-tabs">
+            <a>Chatter</a><a>Activity</a><a class="active">Comments</a>
+          </nav>
+          <div class="rail-panel">
+            <div class="rail-strip">
+              <span class="p-icon">&#128172;</span>
+              <b id="comments-count">Case Comments (0)</b>
+              <button class="btn-neutral new-btn" id="new-comment-btn" type="button">New</button>
+            </div>
+            <div id="comments-list"></div>
+          </div>
+        </div>
+        <div class="card files-card">
+          <div class="rail-panel">
+            <div class="rail-strip" style="background:#fff;border:0;padding:4px 0;">
+              <span class="p-icon" style="background:#939393;">&#128206;</span>
+              <b id="files-count">Files (0)</b>
+            </div>
+            <div class="fc-body">
+              <button class="btn-neutral" type="button">&#8682; Upload Files</button>
+              <div class="or">Or drop files</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ related-case wizard: step 1 ============ -->
+  <section id="view-related-step1" class="view hidden">
+    <div class="wizard-card card">
+      <div class="crumb-strip">Case - Related Case</div>
+      <div class="wizard-body">
+        <div class="group-label">Create Related Case</div>
+        <label class="radio-row">
+          <input type="radio" name="related-kind" id="related-followup-radio" value="followup" />
+          Do you want to create a follow up case for later?
+        </label>
+        <label class="radio-row">
+          <input type="radio" name="related-kind" id="related-immediate-radio" value="immediate" />
+          Do you want to create an immediate Related Case?
+        </label>
+      </div>
+      <div class="wizard-foot">
+        <button class="btn-brand" id="related-next-btn" type="button">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ related-case wizard: step 2 (the form) ============ -->
+  <section id="view-related-step2" class="view hidden">
+    <div class="wizard-card card">
+      <div class="crumb-strip" id="relform-account-line">Accord Camber Littleton Camber Co Garmin</div>
+      <div class="wizard-body relform">
+        <div class="parent-line"><b>Parent Case Number</b></div>
+        <div class="parent-num" id="relform-parent-number">04168638</div>
+
+        <label for="related-case-type"><span class="req">*</span>Type of Related Case</label>
+        <select id="related-case-type">
+          <option>--None--</option>
+          <option>Internal Communication</option>
+          <option>External Communication</option>
+          <option>Escalation</option>
+        </select>
+
+        <label for="related-case-routing"><span class="req">*</span>Routing Category</label>
+        <select id="related-case-routing">
+          <option>--None--</option>
+          <option>CSM Request</option>
+          <option>Fulfillment</option>
+          <option>Billing</option>
+        </select>
+
+        <label for="related-case-subject"><span class="req">*</span>Subject</label>
+        <input type="text" id="related-case-subject" autocomplete="off" />
+
+        <label for="related-case-cid">CID</label>
+        <input type="text" id="related-case-cid" autocomplete="off" />
+
+        <label for="related-case-description"><span class="req">*</span>Description</label>
+        <textarea id="related-case-description"></textarea>
+      </div>
+      <div class="wizard-foot">
+        <button class="btn-brand" id="create-related-case-btn" type="button">Create Related Case</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ inline-edit footer (status save) ============ -->
+<footer class="edit-footer hidden" id="edit-footer">
+  <button class="btn-neutral" id="status-cancel-btn" type="button">Cancel</button>
+  <button class="btn-brand" id="case-status-save" type="button">Save</button>
+</footer>
+
+<!-- ============ New Case Comment modal ============ -->
+<div class="overlay hidden" id="comment-overlay">
+  <div class="modal">
+    <div class="modal-head">New Case Comment
+      <button class="mx" id="comment-x" type="button">&#10005;</button>
+    </div>
+    <div class="modal-req">* = Required Information</div>
+    <div class="modal-body">
+      <div class="msec">Information</div>
+      <label class="fl" for="comment-body"><span class="req">*</span> Body</label>
+      <textarea id="comment-body"></textarea>
+      <label class="check-row"><input type="checkbox" id="comment-public" /> Public</label>
+      <label class="check-row"><input type="checkbox" id="comment-notify" /> Send Customer Notification</label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-neutral" id="comment-cancel-btn" type="button">Cancel</button>
+      <button class="btn-brand" id="comment-save-btn" type="button">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

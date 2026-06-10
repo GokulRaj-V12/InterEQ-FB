@@ -1,0 +1,31 @@
+# Real-world source material — pre-anonymization client data (Teams brief, tool
+# screenshots, the recording transcript). Kept locally as build input; NEVER published.
+context/
+references/
+
+# Internal specs that carry real client names / the name-swap decoder. Local only.
+project-brief.md
+data/workflow-notes.md
+
+# Dependencies
+node_modules/
+
+# Pristine full-res asset backups (safety copies; the compressed versions are the committed source)
+assets/_originals/
+
+# Playwright / run output (disposable — never commit)
+artifacts/
+test-results/
+playwright-report/
+.playwright/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

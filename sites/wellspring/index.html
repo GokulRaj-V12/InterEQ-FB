@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RSA Pre-Live Review — InterEQ Wellspring</title>
+<!--
+  InterEQ Wellspring mock — "RSA Pre-Live Review" page (internal wiki, names anonymized for demo).
+  Role in the demo: a STATIC wiki page holding the team's three Facebook pre-live templates.
+  The operator scrolls to the "Website Clicks – Detailed Targeting" template and selects/copies its
+  text; that copied block is what later gets pasted into the Salesforce related-case description.
+  Dumb site: plain selectable text. No inputs, no editor, no buttons — matches the reference, where
+  the blue in the screenshot is just the user's manual text selection.
+  Single self-contained file (inline CSS) per the per-site build prompt. Names anonymized.
+  Login walls (VPN / Wellspring 2FA / SentinelOne) bypassed for demo.
+-->
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: #f4f5f7;
+    color: #172b4d;
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
+    font-size: 14px;
+  }
+  a { color: #0052cc; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ---------- Wellspring top bar ---------- */
+  .cf-top {
+    background: #205081;
+    color: #fff;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    position: sticky; top: 0; z-index: 30;
+  }
+  .cf-logo { display: flex; align-items: center; gap: 8px; margin-right: 22px; }
+  .cf-logo svg { width: 22px; height: 22px; }
+  .cf-logo .name { font-size: 18px; font-weight: 600; color: #fff; }
+  .cf-nav { display: flex; align-items: center; gap: 4px; flex: 1; }
+  .cf-nav a {
+    color: #e9eef5; font-size: 14px; font-weight: 500;
+    padding: 6px 10px; border-radius: 3px;
+  }
+  .cf-nav a:hover { background: rgba(255,255,255,.14); text-decoration: none; }
+  .cf-create {
+    background: #2684ff !important; color: #fff !important; font-weight: 600 !important;
+    margin-left: 6px;
+  }
+  .cf-search {
+    background: rgba(255,255,255,.18); border: none; border-radius: 3px;
+    color: #fff; padding: 6px 10px; width: 190px; font-size: 13px; margin-right: 14px;
+  }
+  .cf-search::placeholder { color: #d6e0ee; }
+  .cf-icons { display: flex; align-items: center; gap: 14px; font-size: 16px; }
+  .cf-avatar {
+    width: 26px; height: 26px; border-radius: 50%; background: #c1d4ea; color: #205081;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;
+  }
+
+  /* ---------- Content (no sidebar — full-width page) ---------- */
+  .cf-page { display: flex; justify-content: center; }
+  .cf-content { flex: 1; max-width: 840px; padding: 26px 44px 90px; }
+  .cf-crumbs { font-size: 12px; color: #6b778c; margin-bottom: 10px; }
+  .cf-crumbs a { color: #6b778c; }
+  .cf-crumbs .sep { margin: 0 6px; }
+  h1.cf-title { font-size: 28px; font-weight: 500; margin: 2px 0 6px; color: #172b4d; }
+  .cf-meta { font-size: 12px; color: #6b778c; margin-bottom: 22px; }
+  .cf-meta .pill {
+    background: #dfe1e6; color: #42526e; border-radius: 3px; padding: 1px 7px; font-weight: 600; margin-left: 6px;
+  }
+
+  .cf-content p { line-height: 1.7; }
+  .cf-content h2 {
+    font-size: 20px; font-weight: 500; color: #172b4d;
+    margin: 30px 0 10px; padding-bottom: 6px; border-bottom: 1px solid #ebecf0;
+  }
+
+  /* Templates index list */
+  .tpl-index { margin: 4px 0 8px; padding-left: 20px; }
+  .tpl-index li { margin: 4px 0; line-height: 1.6; }
+  .tpl-index .used { font-weight: 600; }
+  .tpl-index .tag {
+    background: #e3fcef; color: #006644; border: 1px solid #abf5d1;
+    border-radius: 3px; padding: 0 6px; font-size: 11px; font-weight: 700; margin-left: 6px;
+  }
+  .tpl-index .tag.muted { background: #f4f5f7; color: #6b778c; border-color: #dfe1e6; }
+
+  /* Static template body — plain selectable text, copyable. */
+  .tpl-body {
+    border: 1px solid #dfe1e6; border-radius: 4px; background: #fff;
+    padding: 20px 24px; margin: 6px 0 4px;
+    line-height: 1.85; color: #172b4d;
+  }
+  /* The one template we actually use: a comfortable scroll box you select & copy from. */
+  .tpl-body.scroll { max-height: 360px; overflow: auto; }
+  .tpl-body .subj { font-weight: 700; font-size: 15px; margin: 0 0 10px; }
+  .tpl-body .intro { margin: 0 0 16px; }
+  .tpl-body .row { margin: 2px 0; }
+  .tpl-body .lbl { font-weight: 600; color: #42526e; }
+  .tpl-body .grp { margin-top: 16px; font-weight: 700; }
+  .tpl-body.filler { color: #5e6c84; font-style: italic; }
+  .copy-hint { font-size: 12px; color: #6b778c; margin: 2px 0 0; }
+</style>
+</head>
+<body>
+
+<!-- ============================ TOP BAR ============================ -->
+<div class="cf-top">
+  <div class="cf-logo">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="9" cy="9" r="6" fill="#deebff"/>
+      <circle cx="15" cy="15" r="6" fill="#4c9aff"/>
+    </svg>
+    <span class="name">Wellspring</span>
+  </div>
+  <div class="cf-nav">
+    <a href="#">Spaces ▾</a>
+    <a href="#">People</a>
+    <a href="#">Calendars</a>
+    <a href="#" class="cf-create">＋ Create</a>
+  </div>
+  <input class="cf-search" placeholder="Search" />
+  <div class="cf-icons">
+    <span title="Help">？</span>
+    <span title="Notifications">🔔</span>
+    <span class="cf-avatar">OP</span>
+  </div>
+</div>
+
+<!-- ============================ CONTENT (no sidebar) ============================ -->
+<div class="cf-page">
+  <main class="cf-content">
+    <div class="cf-crumbs">
+      <a href="#">Spaces</a><span class="sep">/</span>
+      <a href="#">RSA</a><span class="sep">/</span>
+      <a href="#">Pre-Live Review</a>
+    </div>
+    <h1 class="cf-title">RSA Pre-Live Review</h1>
+    <div class="cf-meta">Created by Sarah Woods &middot; Last updated just now <span class="pill">Pre-Live</span></div>
+
+    <p>This page holds the RSA Social Ad Operations team's Facebook pre-live review templates. Pick the
+    one that matches the campaign type, copy its text, and paste it into the related Salesforce case.</p>
+
+    <p>Templates on this page:</p>
+    <ol class="tpl-index">
+      <li class="used">Website Clicks – Detailed Targeting <span class="tag">USED HERE</span></li>
+      <li>Website Clicks (Standard) <span class="tag muted">not used</span></li>
+      <li>Lead Ads – Detailed Targeting <span class="tag muted">not used</span></li>
+    </ol>
+
+    <!-- ======= Template 1: the one we copy from ======= -->
+    <h2 id="template-wc-dtr">Website Clicks – Detailed Targeting</h2>
+    <p class="copy-hint">Select the text below and copy it into the Salesforce related-case description.</p>
+    <div class="tpl-body scroll" id="prelive-template-text">
+      <div class="subj">Subject Line: Facebook Mockup Approval</div>
+      <p class="intro">Please see the mockup(s) and campaign settings below and let me know if we need to
+      make any changes before this campaign goes live.</p>
+
+      <div class="row"><span class="lbl">Campaign / Reporting Group Name:</span> Accord Camber – Littleton Ultimate Traditional WC</div>
+      <div class="row"><span class="lbl">Pre-Live:</span> # of cycles — set the dates and number of cycles</div>
+      <div class="row"><span class="lbl">Age Targeting:</span> 30 – 65+</div>
+      <div class="row"><span class="lbl">Gender:</span> Both</div>
+      <div class="row"><span class="lbl">Placement:</span> Automatic</div>
+      <div class="row"><span class="lbl">Detailed Targeting:</span> -</div>
+      <div class="row"><span class="lbl">Facebook Page URL:</span> InterEQ Social</div>
+      <div class="row"><span class="lbl">Landing Page URL:</span> https://www.accordcamber.com</div>
+
+      <div class="row grp">Mockup Page URLs</div>
+      <div class="row"><span class="lbl">Video:</span> ‹paste video mockup link›</div>
+      <div class="row"><span class="lbl">Carousel:</span> ‹paste carousel mockup link›</div>
+    </div>
+
+    <!-- ======= Template 2: filler (mentioned, not used) ======= -->
+    <h2>Website Clicks (Standard)</h2>
+    <div class="tpl-body filler">
+      Pre-live approval for Website Clicks campaigns on automatic placements with no saved
+      detailed-targeting audience. Same campaign-settings block as above, minus the Detailed Targeting
+      line. [Filler — not used for this campaign.]
+    </div>
+
+    <!-- ======= Template 3: filler (mentioned, not used) ======= -->
+    <h2>Lead Ads – Detailed Targeting</h2>
+    <div class="tpl-body filler">
+      Pre-live approval for Facebook Lead Ad campaigns. Replace the Landing Page URL line with the Instant
+      Form name and lead-routing details. [Filler — not used for this campaign.]
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meta Ads Manager — Mockups</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ============================================================= -->
+<!-- SPLASH  (Launching Ads Manager… — auto-dismisses)             -->
+<!-- ============================================================= -->
+<div class="splash" id="splash">
+  <div class="sp-spinner"></div>
+  <div class="sp-label">Launching Ads Manager…</div>
+  <div class="sp-brand">
+    <svg width="30" height="20" viewBox="0 0 36 24" aria-hidden="true">
+      <defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#0a78ff"/><stop offset="1" stop-color="#0a4ad6"/>
+      </linearGradient></defs>
+      <path d="M9 4C4 4 1 8.5 1 12s2.5 8 7.5 8c4 0 6.4-3.6 8.5-7 2.1 3.4 4.5 7 8.5 7 5 0 7-4.5 7-8s-3-8-8-8c-4 0-6.4 3.6-8.5 7C21.4 7.6 13 4 9 4Zm0 4c2.6 0 4.3 2.4 5.8 4.8-1.5 2.4-3 4.8-5.6 4.8C6.6 17.6 5 15 5 12.4 5 10 6.4 8 9 8Zm17.8 0C29.4 8 31 10 31 12.4c0 2.6-1.6 5.2-4.2 5.2-2.6 0-4.1-2.4-5.6-4.8 1.5-2.4 3-4.8 5.6-4.8Z" fill="url(#mg)"/>
+    </svg>
+    <span>Meta</span>
+  </div>
+</div>
+
+<div class="app">
+
+  <!-- ---- Left Meta icon rail ---- -->
+  <nav class="meta-rail" aria-label="Meta">
+    <div class="meta-mark">
+      <svg width="28" height="19" viewBox="0 0 36 24" aria-hidden="true">
+        <path d="M9 4C4 4 1 8.5 1 12s2.5 8 7.5 8c4 0 6.4-3.6 8.5-7 2.1 3.4 4.5 7 8.5 7 5 0 7-4.5 7-8s-3-8-8-8c-4 0-6.4 3.6-8.5 7C21.4 7.6 13 4 9 4Zm0 4c2.6 0 4.3 2.4 5.8 4.8-1.5 2.4-3 4.8-5.6 4.8C6.6 17.6 5 15 5 12.4 5 10 6.4 8 9 8Zm17.8 0C29.4 8 31 10 31 12.4c0 2.6-1.6 5.2-4.2 5.2-2.6 0-4.1-2.4-5.6-4.8 1.5-2.4 3-4.8 5.6-4.8Z" fill="#0a78ff"/>
+      </svg>
+    </div>
+    <a class="rail-icon" title="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></a>
+    <a class="rail-icon" title="Ads Manager"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg></a>
+    <a class="rail-icon" title="Campaigns"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5"/><rect x="7" y="11" width="3" height="8"/><rect x="12" y="7" width="3" height="12"/><rect x="17" y="14" width="3" height="5"/></svg></a>
+    <a class="rail-icon" title="Audiences"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 20a5 5 0 0 1 5-5"/></svg></a>
+    <a class="rail-icon" title="Billing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></a>
+    <a class="rail-icon" title="Reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l5 5v13H6z"/><path d="M14 3v6h6"/></svg></a>
+    <a class="rail-icon" title="Notifications"><span class="dot">9</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></a>
+    <a class="rail-icon" title="Account"><span class="dot">92</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg></a>
+  </nav>
+
+  <!-- ---- Main column ---- -->
+  <main class="main">
+
+    <!-- Top account bar -->
+    <div class="top-bar">
+      <span class="page-title" id="page-title">Campaigns</span>
+      <button class="account-switcher" id="account-switcher-btn" type="button">
+        <span class="acct-dot"></span>
+        <span class="acct-name" id="current-account-name">A102_Demo_Advertiser</span>
+        <span class="caret">▾</span>
+      </button>
+      <span class="spacer"></span>
+      <span class="updated">Updated just now</span>
+      <button class="icon-btn" title="Refresh" type="button">⟳</button>
+      <button class="btn-ghost" id="review-publish-btn" type="button">Review and publish</button>
+      <span class="kebab">⋯</span>
+    </div>
+
+    <!-- Account dropdown (hidden) -->
+    <div class="account-dropdown hidden" id="account-dropdown">
+      <div class="ad-search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#606770" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="account-search-input" placeholder="Search by name or ID" autocomplete="off" />
+      </div>
+      <div class="ad-sublabel" id="account-results-label">Recent</div>
+      <div id="account-results">
+        <!-- account options injected by app.js -->
+      </div>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="filter-bar">
+      <span class="filter-pill active">▦ All ads</span>
+      <span class="filter-pill">⚡ Had delivery</span>
+      <span class="filter-pill">● Active ads</span>
+      <span class="filter-pill">+ More views</span>
+      <span class="spacer"></span>
+      <span class="filter-pill">▥ This month: Jan 1, 2025 – Jan 29, 2025 ▾</span>
+    </div>
+
+    <!-- Search row -->
+    <div class="search-row">
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#606770" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" placeholder="Search by name, ID or metrics" />
+      </div>
+    </div>
+
+    <!-- Level tabs -->
+    <div class="level-tabs" id="level-tabs">
+      <button class="level-tab active" id="tab-campaigns" type="button">
+        <svg class="lt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5"/><rect x="7" y="11" width="3" height="8"/><rect x="12" y="7" width="3" height="12"/></svg>
+        Campaigns
+      </button>
+      <button class="level-tab" id="tab-adsets" type="button">
+        <svg class="lt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/></svg>
+        Ad sets <span class="lt-badge hidden" id="adsets-badge"></span>
+      </button>
+      <button class="level-tab" id="tab-ads" type="button">
+        <svg class="lt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="11" rx="1"/><path d="M9 20h6"/></svg>
+        Ads <span class="lt-badge hidden" id="ads-badge"></span>
+      </button>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="ad-toolbar">
+      <button class="btn-create" id="create-btn" type="button">＋ Create</button>
+      <button class="tb-btn" type="button">⧉ Duplicate</button>
+      <button class="tb-btn" type="button">✎ Edit</button>
+      <button class="tb-btn" type="button">⚗ A/B test</button>
+      <button class="tb-btn" type="button">More ▾</button>
+      <span class="spacer"></span>
+      <button class="tb-btn" type="button">▥ Columns: Performance ▾</button>
+      <button class="tb-btn" type="button">⌥ Breakdown ▾</button>
+      <button class="tb-btn" type="button">⤓ Export</button>
+      <button class="tb-btn" type="button">📊 Charts</button>
+    </div>
+
+    <!-- Level table -->
+    <div class="table-wrap">
+      <table class="data-table" id="data-table">
+        <thead id="table-head"></thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </div>
+    <div class="results-count" id="results-count"></div>
+  </main>
+</div>
+
+<!-- ============================================================= -->
+<!-- CREATE DIALOG  (New ad set or ad)                             -->
+<!-- ============================================================= -->
+<div class="overlay hidden" id="create-overlay">
+  <div class="modal">
+    <div class="modal-head">
+      <span class="mh-tab">Create new campaign</span>
+      <span class="mh-pill">New ad set or ad</span>
+      <span class="spacer"></span>
+      <button class="modal-x" id="dialog-cancel-x" type="button">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="dialog-field disabled">
+        <div class="df-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 6l3-3h6l3 3"/></svg>
+          Campaign
+        </div>
+        <div class="df-controls">
+          <input class="df-input" id="dialog-campaign" type="text" value="Sarah's Mockups" readonly />
+        </div>
+      </div>
+
+      <div class="dialog-field">
+        <div class="df-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/></svg>
+          Ad set
+        </div>
+        <div class="df-controls">
+          <select class="df-select" id="dialog-adset-mode">
+            <option>Use existing ad set</option>
+            <option>Create new ad set</option>
+          </select>
+          <input class="df-input" id="dialog-adset" type="text" value="Garmin 3" readonly />
+        </div>
+      </div>
+
+      <div class="dialog-field">
+        <div class="df-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="11" rx="1"/><path d="M9 20h6"/></svg>
+          Ad
+        </div>
+        <div class="df-controls">
+          <select class="df-select" id="dialog-ad-mode">
+            <option>Create ad</option>
+            <option>Use existing ad</option>
+          </select>
+          <input class="df-input" id="dialog-ad-name" type="text" placeholder="Name this ad" autocomplete="off" />
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-secondary" id="dialog-cancel-btn" type="button">Cancel</button>
+      <button class="btn-primary" id="dialog-continue-btn" type="button" disabled>Continue</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================= -->
+<!-- AD EDITOR  (full screen)                                      -->
+<!-- ============================================================= -->
+<div class="editor hidden" id="ad-editor">
+  <div class="editor-topbar">
+    <div class="crumb">
+      <span>Sarah's Mockups</span><span class="sep">›</span>
+      <span>Garmin 3</span><span class="sep">›</span>
+      <span class="leaf" id="editor-crumb-leaf">New ad</span>
+    </div>
+    <span class="draft-chip">In draft</span>
+    <span class="spacer"></span>
+    <div class="editor-seg">
+      <button class="active" type="button">Edit</button>
+      <button type="button">Review</button>
+    </div>
+  </div>
+
+  <div class="editor-body">
+    <!-- ad list rail -->
+    <aside class="editor-rail" id="editor-rail">
+      <div class="rail-head">ADS IN THIS AD SET</div>
+      <div id="editor-rail-list"></div>
+    </aside>
+
+    <!-- main edit form -->
+    <section class="editor-main">
+      <!-- Ad name -->
+      <div class="ed-section">
+        <h3>Ad name</h3>
+        <input class="ed-input" id="ad-name-input" type="text" placeholder="Ad name" />
+      </div>
+
+      <!-- Partnership ad (static) -->
+      <div class="ed-section">
+        <div class="card-box">
+          <div class="toggle-row">
+            <div class="switch off"><span class="track"></span></div>
+            <div class="tr-body">
+              <div class="tr-title">Partnership ad</div>
+              <div class="tr-desc">Run ads with creators, brands and other businesses. These will feature both identities in the header position.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Identity -->
+      <div class="ed-section">
+        <h3>Identity</h3>
+        <p class="ed-desc">Choose the Facebook Page and Instagram account that this ad will be associated with.</p>
+        <label class="ed-label" for="fb-page">Facebook Page</label>
+        <select class="ed-select" id="fb-page">
+          <option value="">Select a Facebook Page</option>
+          <option>InterEQ Social</option>
+          <option>Accord Camber BDC</option>
+          <option>RSA Mockups Social</option>
+        </select>
+      </div>
+
+      <!-- Ad setup / Format -->
+      <div class="ed-section">
+        <h3>Ad setup</h3>
+        <p class="ed-desc">Choose how you'd like to structure your ad.</p>
+        <div class="format-opts" id="format-opts">
+          <label class="format-opt" id="format-single-wrap">
+            <input type="radio" name="ad-format" id="format-single" value="single" />
+            <span><span class="fo-title">Single image or video</span><span class="fo-desc">One image or video, or a slideshow with multiple images.</span></span>
+          </label>
+          <label class="format-opt" id="format-carousel-wrap">
+            <input type="radio" name="ad-format" id="format-carousel" value="carousel" />
+            <span><span class="fo-title">Carousel</span><span class="fo-desc">Two or more scrollable images or videos.</span></span>
+          </label>
+          <label class="format-opt" id="format-collection-wrap">
+            <input type="radio" name="ad-format" id="format-collection" value="collection" />
+            <span><span class="fo-title">Collection</span><span class="fo-desc">Group of items that open into a fullscreen mobile experience.</span></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Ad creative -->
+      <div class="ed-section" id="creative-section">
+        <h3><span class="ed-check" id="creative-check" style="display:none">✓</span> Ad creative</h3>
+        <p class="ed-desc">Select and optimize your ad text, media and enhancements.</p>
+
+        <!-- Single (video/image) entry -->
+        <div id="creative-single">
+          <div class="setup-wrap">
+            <button class="btn-setup" id="setup-creative-btn" type="button">Set up creative ▾</button>
+            <div class="setup-menu hidden" id="setup-menu">
+              <div class="sm-item" id="setup-image">🖼 Image ad</div>
+              <div class="sm-item" id="setup-video">▶ Video ad</div>
+            </div>
+          </div>
+          <!-- creative summary appears after wizard -->
+          <div class="creative-summary hidden" id="creative-summary">
+            <img class="cs-thumb" id="creative-summary-thumb" alt="" />
+            <div>
+              <div style="font-weight:700" id="creative-summary-name">Video creative</div>
+              <div class="ed-hint" id="creative-summary-text"></div>
+            </div>
+            <button class="tb-btn cs-edit" id="creative-edit-btn" type="button">Edit</button>
+          </div>
+        </div>
+
+        <!-- Carousel entry -->
+        <div id="creative-carousel" class="hidden">
+          <label class="ed-label" for="carousel-primary-text">Primary text</label>
+          <textarea class="ed-textarea" id="carousel-primary-text" placeholder="Tell people what your ad is about"></textarea>
+          <label class="ed-label" for="carousel-cta">Call to action</label>
+          <select class="ed-select" id="carousel-cta"></select>
+
+          <div class="add-cards-row">
+            <div class="ed-label">Cards</div>
+            <div class="ed-hint">Create an ad with 2 to 10 cards. Logo card last.</div>
+            <button class="btn-add-cards" id="carousel-add-cards-btn" type="button">＋ Add cards</button>
+            <input type="file" id="carousel-media-file" accept="image/*" multiple class="hidden" />
+          </div>
+          <div class="carousel-cards" id="carousel-cards"></div>
+        </div>
+      </div>
+
+      <!-- Destination -->
+      <div class="ed-section">
+        <h3>Destination</h3>
+        <p class="ed-desc">Set a website to send people immediately after they tap or click your ad.</p>
+        <label class="ed-label" for="destination-url">Website URL</label>
+        <input class="ed-input" id="destination-url" type="url" placeholder="https://www.myurl.com" />
+      </div>
+    </section>
+
+    <!-- preview -->
+    <aside class="editor-preview">
+      <div class="preview-head">Ad preview</div>
+      <div id="fb-preview-host"></div>
+    </aside>
+  </div>
+
+  <div class="editor-foot">
+    <span class="legal">By clicking "Publish", you agree to Facebook's Terms and Advertising Guidelines.</span>
+    <span class="spacer"></span>
+    <button class="btn-ghost" id="editor-close-btn" type="button">Close</button>
+    <button class="btn-secondary" id="discard-draft-btn" type="button">Discard draft</button>
+    <button class="btn-primary" id="publish-btn" type="button" disabled>Publish</button>
+  </div>
+</div>
+
+<!-- ============================================================= -->
+<!-- "SET UP YOUR CREATIVE" WIZARD                                 -->
+<!-- ============================================================= -->
+<div class="overlay hidden" id="wizard-overlay">
+  <div class="modal wizard">
+    <div class="modal-head">
+      <span class="mh-tab active">Set up your creative</span>
+      <span class="spacer"></span>
+      <button class="modal-x" id="wizard-x" type="button">✕</button>
+    </div>
+    <div class="wizard-body">
+      <div class="wizard-rail" id="wizard-rail">
+        <div class="wizard-step done" data-step="setup"><span class="ws-bullet">✓</span> Creative setup</div>
+        <div class="wizard-step active" data-step="text"><span class="ws-bullet"></span> Text</div>
+        <div class="wizard-step" data-step="media"><span class="ws-bullet"></span> Media</div>
+        <div class="wizard-step" data-step="crop"><span class="ws-bullet"></span> Crop</div>
+        <div class="wizard-step" data-step="enhancements"><span class="ws-bullet"></span> Enhancements</div>
+      </div>
+
+      <!-- TEXT pane -->
+      <div class="wizard-pane" id="wpane-text">
+        <h3>Text</h3>
+        <p class="wp-desc">Add multiple text options and we'll show the one we predict will perform best.</p>
+        <label class="ed-label" for="creative-primary-text">Primary text</label>
+        <textarea class="ed-textarea" id="creative-primary-text" placeholder="Tell people what your ad is about"></textarea>
+        <span class="add-option">＋ Add another option</span>
+        <label class="ed-label" for="creative-headline">Headline</label>
+        <input class="ed-input" id="creative-headline" type="text" placeholder="Write a short headline" />
+        <span class="add-option">＋ Add another option</span>
+        <label class="ed-label" for="creative-description">Description</label>
+        <textarea class="ed-textarea" id="creative-description" placeholder="Include additional details"></textarea>
+        <label class="ed-label" for="creative-cta">Call to action</label>
+        <select class="ed-select" id="creative-cta"></select>
+      </div>
+
+      <!-- MEDIA pane -->
+      <div class="wizard-pane hidden" id="wpane-media">
+        <h3>Media</h3>
+        <div class="media-tabs">
+          <span class="media-tab active">Account</span>
+          <span class="media-tab">Business</span>
+          <span class="media-tab">Video URL</span>
+          <span class="media-tab">Page</span>
+        </div>
+        <div class="media-toolbar">
+          <input class="ms-search" type="text" placeholder="Search media" />
+          <button class="btn-upload" id="media-upload-btn" type="button">⤒ Upload</button>
+          <input type="file" id="creative-media-file" accept="video/*,image/*" class="hidden" />
+        </div>
+        <div class="upload-progress hidden" id="media-upload-progress">
+          <div class="up-bar"><div class="up-fill" id="media-upload-fill"></div></div>
+          <div class="up-label" id="media-upload-label">Uploading…</div>
+        </div>
+        <div class="media-grid" id="media-grid"></div>
+      </div>
+
+      <!-- CROP pane -->
+      <div class="wizard-pane hidden" id="wpane-crop">
+        <h3>Crop</h3>
+        <p class="wp-desc">Select media crops for placements. We can edit these crops, or upload new media for each.</p>
+        <div class="placements" id="crop-placements"></div>
+      </div>
+
+      <!-- ENHANCEMENTS pane -->
+      <div class="wizard-pane hidden" id="wpane-enhancements">
+        <h3>Optimize your ad with Advantage+ creative enhancements</h3>
+        <p class="wp-desc">You've been enrolled in testing new creative enhancements and generative AI features.</p>
+        <div class="enh-illo">
+          <div class="gift">🎁</div>
+          <div class="enh-line">Nice! Your ad creative is fully optimized.</div>
+        </div>
+      </div>
+    </div>
+    <div class="wizard-foot">
+      <span class="add-option" style="margin:0">All edits saved</span>
+      <span class="spacer"></span>
+      <button class="btn-secondary" id="wizard-cancel-btn" type="button">Cancel</button>
+      <button class="btn-primary" id="wizard-next-btn" type="button">Next</button>
+      <button class="btn-primary hidden" id="wizard-done-btn" type="button">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================= -->
+<!-- SHARE THIS AD MODAL  (the mockup link)                        -->
+<!-- ============================================================= -->
+<div class="overlay hidden" id="share-overlay">
+  <div class="modal share-modal">
+    <div class="modal-head">
+      <span class="spacer"></span>
+      <button class="modal-x" id="share-x" type="button">✕</button>
+    </div>
+    <div class="modal-body">
+      <h2 class="sm-title">Share This Ad</h2>
+      <p class="sm-desc">Copy this URL to invite people you work with to see this Ad. When people visit the URL, they'll be required to let us show this ad in all selected placements for 24 hours.</p>
+      <div class="share-warn">
+        <span>⚠</span>
+        <span>Sharing variation previews is not available. The preview you share will only include your original creative.</span>
+      </div>
+      <div class="share-toggle">
+        <div class="switch"><span class="track"></span></div>
+        <span style="font-weight:600">Sharing</span>
+      </div>
+      <div class="share-url-row">
+        <input type="text" id="share-url-input" readonly />
+        <button class="btn-copy" id="share-copy-btn" type="button">Copy</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

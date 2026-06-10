@@ -1,0 +1,22 @@
+{
+  "name": "intereq",
+  "version": "1.0.0",
+  "description": "End-to-end demo of an ad-ops workflow: 5 mock sites + one Playwright script that drives the whole journey, reading data from one site and writing it into the next.",
+  "scripts": {
+    "e2e": "playwright test",
+    "e2e:headed": "playwright test --headed",
+    "elevaite": "node server.js",
+    "demo": "node server.js",
+    "serve": "python -m http.server 8000",
+    "test": "playwright test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.44.1"
+  },
+  "dependencies": {
+    "express": "^4.22.2"
+  }
+}
